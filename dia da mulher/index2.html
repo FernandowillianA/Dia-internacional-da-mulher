@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mensagem Especial</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+font-family:Arial;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* estrelas */
+
+.estrela{
+position:absolute;
+width:3px;
+height:3px;
+border-radius:50%;
+animation:piscar 2s infinite alternate;
+}
+
+@keyframes piscar{
+0%{opacity:0.3;}
+100%{opacity:1;}
+}
+
+/* envelope */
+
+#envelope{
+font-size:120px;
+cursor:pointer;
+animation:balanco 2s infinite;
+z-index:10;
+}
+
+@keyframes balanco{
+0%{transform:rotate(-5deg);}
+50%{transform:rotate(5deg);}
+100%{transform:rotate(-5deg);}
+}
+
+#mensagem{
+display:none;
+max-width:500px;
+background:rgba(0,0,0,0.4);
+padding:40px;
+border-radius:20px;
+animation:entrada 1.5s;
+z-index:10;
+}
+
+@keyframes entrada{
+0%{opacity:0;transform:scale(0.5);}
+100%{opacity:1;transform:scale(1);}
+}
+
+/* corações */
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:subir 5s linear infinite;
+}
+
+@keyframes subir{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+.estrela-cadente{
+position:absolute;
+width:2px;
+height:80px;
+background:linear-gradient(-45deg, white, rgba(255,255,255,0));
+opacity:0.8;
+transform:rotate(45deg);
+animation:estrelaCadente 1s linear;
+}
+
+@keyframes estrelaCadente{
+
+0%{
+transform:translateX(0) translateY(0) rotate(45deg);
+opacity:1;
+}
+
+100%{
+transform:translateX(400px) translateY(400px) rotate(45deg);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="envelope" onclick="abrirMensagem()">
+💌
+<p style="font-size:20px">Clique para abrir</p>
+</div>
+
+<div id="mensagem">
+
+<h1 id="titulo"></h1>
+
+<p id="frase"></p>
+
+</div>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const frases = [
+
+"Você é inspiração para todos ao seu redor.",
+"O mundo fica mais bonito porque você existe.",
+"Seu sorriso ilumina qualquer lugar.",
+"Que sua vida seja cheia de amor e felicidade.",
+"Você é forte, especial e maravilhosa.",
+"Mulheres incríveis mudam o mundo.",
+"Seu brilho transforma tudo ao redor.",
+"Que todos os seus sonhos se realizem.",
+"Você merece todo o amor do mundo.",
+"Seu coração torna o mundo melhor."
+
+];
+
+const url = new URLSearchParams(window.location.search);
+
+const nome = url.get("nome") || "Mulher incrível";
+
+/* escrever texto */
+
+function escreverTexto(elemento, texto, velocidade){
+
+let i = 0;
+
+function escrever(){
+
+if(i < texto.length){
+
+elemento.innerHTML += texto.charAt(i);
+
+i++;
+
+setTimeout(escrever, velocidade);
+
+}
+
+}
+
+escrever();
+
+}
+
+/* abrir mensagem */
+
+function abrirMensagem(){
+
+document.getElementById("envelope").style.display="none";
+
+document.getElementById("mensagem").style.display="block";
+
+document.getElementById("musica").play();
+
+let titulo = "🌹 "+nome+", Feliz Dia Internacional da Mulher! 🌹";
+
+escreverTexto(document.getElementById("titulo"), titulo, 50);
+
+let frase = frases[Math.floor(Math.random()*frases.length)];
+
+setTimeout(()=>{
+
+escreverTexto(document.getElementById("frase"), frase, 40);
+
+},2000);
+
+}
+
+/* corações */
+
+function criarCoracao(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(10+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},5000);
+
+}
+
+setInterval(criarCoracao,300);
+
+/* estrelas */
+
+function criarEstrela(){
+
+const estrela=document.createElement("div");
+
+estrela.className="estrela";
+
+const cores=["white","#fff3b0"];
+
+estrela.style.background=cores[Math.floor(Math.random()*cores.length)];
+
+estrela.style.left=Math.random()*100+"vw";
+estrela.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(estrela);
+
+}
+
+for(let i=0;i<200;i++){
+
+criarEstrela();
+
+}
+
+function criarEstrelaCadente(){
+
+const estrela=document.createElement("div");
+
+estrela.className="estrela-cadente";
+
+estrela.style.left=Math.random()*100+"vw";
+estrela.style.top=Math.random()*40+"vh";
+
+document.body.appendChild(estrela);
+
+setTimeout(()=>{
+
+estrela.remove();
+
+},1000);
+
+}
+
+setInterval(criarEstrelaCadente,5000);
+</script>
+
+</body>
+</html>
